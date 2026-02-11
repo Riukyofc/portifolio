@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riuky.dev - Software Engineer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --accent-glow: rgba(59, 130, 246, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e5e5e5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            cursor: none; /* Esconde o cursor padrão para usar o customizado */
+        }
+
+        /* Recupera cursor padrão em dispositivos touch */
+        @media (hover: none) {
+            body { cursor: auto; }
+            .custom-cursor-follower, .custom-cursor-dot { display: none !important; }
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* --- Custom Cursor Styles --- */
+        .custom-cursor-dot,
+        .custom-cursor-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .custom-cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        .custom-cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.02);
+            transition: transform 0.1s, width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+            will-change: transform, width, height;
+        }
+
+        /* Estado Hover (Links/Botões) */
+        .cursor-hover .custom-cursor-dot {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(2px);
+        }
+
+        .cursor-hover .custom-cursor-follower {
+            width: 60px;
+            height: 60px;
+            border-color: rgba(59, 130, 246, 0.5); /* Blue glow */
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* --- Background Animation --- */
+        .ambient-glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: pulse-glow 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+        }
+
+        /* --- Scroll Reveal Classes --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Premium Cards --- */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        /* --- Gradient Text --- */
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Button Glow --- */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: none; /* Garante que o cursor customizado seja usado */
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+
+        a, button, .glass-card {
+            cursor: none; /* Garante que o cursor customizado seja usado */
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="selection:bg-blue-500/20 selection:text-blue-100">
+
+    <!-- Custom Cursor Elements -->
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Ambient Background -->
+    <div class="ambient-glow"></div>
+
+    <!-- Mobile Menu Overlay (Portfolio) -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-[#050505]/95 backdrop-blur-xl hidden flex-col transition-all duration-300 opacity-0">
+        <div class="flex justify-end p-6">
+            <button onclick="toggleMenu()" class="text-white/70 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+        </div>
+        <div class="flex flex-col items-center justify-center flex-1 gap-10 text-2xl font-light tracking-wide">
+            <a href="#about" onclick="toggleMenu()" class="hover:text-white text-gray-400 transition-colors">Sobre</a>
+            <a href="#stack" onclick="toggleMenu()" class="hover:text-white text-gray-400 transition-colors">Stack</a>
+            <a href="#projects" onclick="toggleMenu()" class="hover:text-white text-gray-400 transition-colors">Projetos</a>
+            <a href="#contact" onclick="toggleMenu()" class="hover:text-white text-gray-400 transition-colors">Contato</a>
+        </div>
+    </div>
+
+    <!-- Navbar (Portfolio) -->
+    <nav class="fixed w-full z-40 top-0 bg-[#050505]/80 backdrop-blur-md border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-xl font-heading font-bold tracking-tight text-white hover:opacity-80 transition-opacity flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center border border-white/10">
+                    <span class="text-xs">R</span>
+                </div>
+                Riuky.dev
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-10 text-sm text-gray-400 font-medium">
+                <a href="#about" class="hover:text-white transition-colors">Sobre</a>
+                <a href="#stack" class="hover:text-white transition-colors">Stack</a>
+                <a href="#projects" class="hover:text-white transition-colors">Projetos</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contato</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/riukyofc" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="#contact" class="hidden md:block px-5 py-2 bg-white text-black text-sm font-semibold rounded-full hover:bg-gray-200 transition-colors btn-primary">
+                    Vamos conversar
+                </a>
+                <button onclick="toggleMenu()" class="md:hidden text-white/80 hover:text-white transition-colors">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-40 pb-20 md:pt-56 md:pb-40 px-6 relative overflow-hidden">
+        <div class="container mx-auto max-w-5xl text-center relative z-10">
+            
+            <div class="reveal mb-8 flex justify-center">
+                <span class="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-300 flex items-center gap-2 shadow-[0_0_20px_rgba(59,130,246,0.1)]">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                    Disponível para novos projetos
+                </span>
+            </div>
+
+            <h1 class="reveal delay-100 text-5xl md:text-7xl font-heading font-bold tracking-tight mb-8 leading-[1.1]">
+                Software Engineer<br>
+                <span class="text-gradient">Front-End Specialist.</span>
+            </h1>
+
+            <p class="reveal delay-200 text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-12">
+                Construindo interfaces digitais excepcionais com foco em performance, acessibilidade e experiência do usuário. Transformo complexidade em simplicidade.
+            </p>
+
+            <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#projects" class="px-8 py-3.5 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-all w-full sm:w-auto btn-primary shadow-lg shadow-white/5">
+                    Ver Projetos
+                </a>
+                <a href="https://github.com/riukyofc" target="_blank" class="px-8 py-3.5 bg-white/5 border border-white/10 text-white font-medium rounded-lg hover:bg-white/10 transition-all w-full sm:w-auto flex items-center justify-center gap-2 backdrop-blur-sm">
+                    <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Stack Section -->
+    <section id="stack" class="py-24 border-t border-white/5 bg-[#080808]">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="mb-16 md:mb-20 text-center reveal">
+                <h2 class="text-3xl font-heading font-semibold text-white mb-3">Stack Tecnológica</h2>
+                <p class="text-gray-400">Ferramentas modernas para soluções web e imersivas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Frontend -->
+                <div class="reveal">
+                    <div class="flex items-center gap-3 mb-6 pl-1">
+                        <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20"><i data-lucide="layout" class="w-5 h-5"></i></div>
+                        <h3 class="font-semibold text-white text-lg">Front-End</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-blue-500/20 group-hover:text-blue-300 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="w-6 h-6" alt="React">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">React.js</div>
+                                <div class="text-xs text-gray-500">Architecture, Hooks</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-white/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" class="w-6 h-6 invert" alt="Next">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">Next.js</div>
+                                <div class="text-xs text-gray-500">SSR, SSG, App Router</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-cyan-500/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" class="w-6 h-6" alt="Tailwind">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">Tailwind CSS</div>
+                                <div class="text-xs text-gray-500">Responsive, Dark Mode</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="reveal delay-100">
+                    <div class="flex items-center gap-3 mb-6 pl-1">
+                        <div class="p-2 rounded-lg bg-yellow-500/10 text-yellow-400 border border-yellow-500/20"><i data-lucide="code-2" class="w-5 h-5"></i></div>
+                        <h3 class="font-semibold text-white text-lg">Linguagens</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-yellow-500/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="w-6 h-6" alt="JS">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">JavaScript</div>
+                                <div class="text-xs text-gray-500">ES6+, DOM Manipulation</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-blue-600/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" class="w-6 h-6" alt="TS">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">TypeScript</div>
+                                <div class="text-xs text-gray-500">Strict Typing, Interfaces</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-orange-500/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="w-6 h-6" alt="HTML">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">HTML5 / CSS3</div>
+                                <div class="text-xs text-gray-500">Semantic, Animations</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FiveM & Game Dev -->
+                <div class="reveal delay-200">
+                    <div class="flex items-center gap-3 mb-6 pl-1">
+                        <div class="p-2 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20"><i data-lucide="gamepad-2" class="w-5 h-5"></i></div>
+                        <h3 class="font-semibold text-white text-lg">FiveM Dev</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-blue-500/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/lua/lua-original.svg" class="w-6 h-6" alt="Lua">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">Lua Scripting</div>
+                                <div class="text-xs text-gray-500">Server/Client Side Logic</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-purple-500/20 transition-colors flex items-center justify-center text-purple-300">
+                                <i data-lucide="box" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">ZModeler 3</div>
+                                <div class="text-xs text-gray-500">3D Modeling, Collisions</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-pink-500/20 transition-colors flex items-center justify-center text-pink-300">
+                                <i data-lucide="app-window" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">NUI Interfaces</div>
+                                <div class="text-xs text-gray-500">React + FiveM Integration</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="reveal delay-300">
+                    <div class="flex items-center gap-3 mb-6 pl-1">
+                        <div class="p-2 rounded-lg bg-green-500/10 text-green-400 border border-green-500/20"><i data-lucide="wrench" class="w-5 h-5"></i></div>
+                        <h3 class="font-semibold text-white text-lg">Ferramentas</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-green-500/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" class="w-6 h-6" alt="Node">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">Node.js</div>
+                                <div class="text-xs text-gray-500">Runtime, NPM Scripts</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-orange-600/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="w-6 h-6" alt="Git">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">Git & GitHub</div>
+                                <div class="text-xs text-gray-500">Version Control, CI/CD</div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl flex items-center gap-4 group">
+                            <div class="p-2 bg-white/5 rounded-lg group-hover:bg-purple-500/20 transition-colors">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" class="w-6 h-6" alt="Figma">
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gray-200">Figma</div>
+                                <div class="text-xs text-gray-500">UI Design Handover</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Projects Section (WEB) -->
+    <section id="projects" class="py-24 px-6 relative">
+        <div class="container mx-auto max-w-6xl">
+            <div class="mb-16 flex flex-col md:flex-row justify-between items-end gap-4 reveal">
+                <div>
+                    <h2 class="text-3xl font-heading font-semibold text-white mb-2">Desenvolvimento Web</h2>
+                    <p class="text-gray-400">Aplicações Fullstack e Landing Pages de alta conversão.</p>
+                </div>
+                <a href="https://github.com/riukyofc" target="_blank" class="text-sm font-medium text-white hover:text-blue-400 transition-colors flex items-center gap-1 group">
+                    Ver todos os repositórios <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Grid Web -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+                <!-- Project Card 1: Coffee Aura -->
+                <div class="group glass-card rounded-2xl overflow-hidden hover:border-white/20 reveal">
+                    <div class="h-64 bg-[#111] relative overflow-hidden flex items-center justify-center group-hover:bg-[#151515] transition-colors">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-orange-900/10 to-transparent opacity-50"></div>
+                        <div class="relative z-10 text-center transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-16 h-16 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mx-auto mb-4 text-orange-400">
+                                <i data-lucide="coffee" class="w-8 h-8"></i>
+                            </div>
+                            <span class="text-sm font-mono text-orange-200/50 uppercase tracking-widest">Coffee Aura</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-orange-300 transition-colors">Coffee Aura</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-medium text-gray-400 uppercase tracking-wider">Landing Page</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Página de alta conversão para uma cafeteria premium. Foco em semântica HTML, performance de carregamento e experiência mobile-first impecável.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">HTML5</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">CSS3</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">JavaScript</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-white/5">
+                            <a href="https://riukyofc.github.io/Coffe-aura/" target="_blank" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-orange-400 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/riukyofc/Coffe-aura" target="_blank" class="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-white transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: LuminaCorp -->
+                <div class="group glass-card rounded-2xl overflow-hidden hover:border-white/20 reveal delay-100">
+                    <div class="h-64 bg-[#111] relative overflow-hidden flex items-center justify-center group-hover:bg-[#151515] transition-colors">
+                        <div class="absolute inset-0 bg-gradient-to-bl from-indigo-900/20 to-transparent opacity-50"></div>
+                        <div class="relative z-10 text-center transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-4 text-indigo-400">
+                                <i data-lucide="building-2" class="w-8 h-8"></i>
+                            </div>
+                            <span class="text-sm font-mono text-indigo-200/50 uppercase tracking-widest">LuminaCorp</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">LuminaCorp</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-medium text-gray-400 uppercase tracking-wider">Corporate</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Plataforma corporativa moderna com animações fluídas, validação de formulários em tempo real e arquitetura focada em conversão.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">React.js</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Tailwind CSS</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Lucide</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-white/5">
+                            <button onclick="openLuminaPreview()" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-indigo-400 transition-colors cursor-pointer">
+                                <i data-lucide="eye" class="w-4 h-4"></i> Live Demo (In-App)
+                            </button>
+                            <a href="#" class="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-white transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: DU7 Project -->
+                <div class="group glass-card rounded-2xl overflow-hidden hover:border-white/20 reveal delay-200">
+                    <div class="h-64 bg-[#111] relative overflow-hidden flex items-center justify-center group-hover:bg-[#151515] transition-colors">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-transparent opacity-50"></div>
+                        <div class="relative z-10 text-center transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mx-auto mb-4 text-purple-400">
+                                <i data-lucide="layout-template" class="w-8 h-8"></i>
+                            </div>
+                            <span class="text-sm font-mono text-purple-200/50 uppercase tracking-widest">DU7 Project</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">DU7 Interface</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-medium text-gray-400 uppercase tracking-wider">Web App</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Interface moderna e responsiva focada em experiência do usuário e design system consistente.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">HTML5</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">CSS3</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">JavaScript</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-white/5">
+                            <a href="https://riukyofc.github.io/du7/" target="_blank" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-purple-400 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/riukyofc/du7" target="_blank" class="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-white transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 4: Restaurante Garcia -->
+                <div class="group glass-card rounded-2xl overflow-hidden hover:border-white/20 reveal delay-300">
+                    <div class="h-64 bg-[#111] relative overflow-hidden flex items-center justify-center group-hover:bg-[#151515] transition-colors">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-900/20 to-transparent opacity-50"></div>
+                        <div class="relative z-10 text-center transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-4 text-red-400">
+                                <i data-lucide="utensils-crossed" class="w-8 h-8"></i>
+                            </div>
+                            <span class="text-sm font-mono text-red-200/50 uppercase tracking-widest">Garcia Food</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-red-300 transition-colors">Restaurante Garcia</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-medium text-gray-400 uppercase tracking-wider">Food Delivery</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Plataforma de pedidos online com cardápio interativo, carrinho de compras e integração direta com WhatsApp.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">React.js</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Tailwind CSS</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Vercel</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-white/5">
+                            <a href="https://restaurantegarcia.vercel.app/" target="_blank" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-red-400 transition-colors">
+                                <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                            </a>
+                            <a href="https://github.com/Riukyofc/rayane-food" target="_blank" class="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-white transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i> Código
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FiveM Projects Section -->
+            <div class="mb-16 flex flex-col md:flex-row justify-between items-end gap-4 reveal">
+                <div>
+                    <h2 class="text-3xl font-heading font-semibold text-white mb-2">FiveM & Modding</h2>
+                    <p class="text-gray-400">Otimização, mapeamento e scripting para servidores GTA RP.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- FiveM Video 1 -->
+                <div class="group glass-card rounded-2xl overflow-hidden hover:border-white/20 reveal">
+                    <a href="https://youtu.be/FyHB9QTXIEw" target="_blank" class="block relative h-64 bg-[#111] overflow-hidden">
+                        <img src="https://img.youtube.com/vi/FyHB9QTXIEw/maxresdefault.jpg" alt="Crias RJ Trailer" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">Crias RJ: Showcase</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-[10px] font-medium text-purple-300 uppercase tracking-wider">FiveM Server</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Trailer oficial demonstrando a ambientação imersiva, viaturas customizadas e sistemas exclusivos do servidor "Crias RJ".
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Lua</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">NUI</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">ZModeler</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-white/5">
+                            <a href="https://youtu.be/FyHB9QTXIEw" target="_blank" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-purple-400 transition-colors">
+                                <i data-lucide="youtube" class="w-4 h-4"></i> Assistir Trailer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FiveM Video 2 -->
+                <div class="group glass-card rounded-2xl overflow-hidden hover:border-white/20 reveal delay-100">
+                    <a href="https://youtu.be/FTjKFTQyfHA" target="_blank" class="block relative h-64 bg-[#111] overflow-hidden">
+                        <img src="https://img.youtube.com/vi/FTjKFTQyfHA/maxresdefault.jpg" alt="Crias RJ Gameplay" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition-colors">Crias RJ: Gameplay</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-[10px] font-medium text-purple-300 uppercase tracking-wider">Mechanics</span>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Testes de sistemas avançados de física, combate e otimização para roleplay de alta performance.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Optimization</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">Handling</span>
+                            <span class="text-xs font-medium text-gray-500 bg-white/5 px-2 py-1 rounded">FPS Boost</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-white/5">
+                            <a href="https://youtu.be/FTjKFTQyfHA" target="_blank" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-purple-400 transition-colors">
+                                <i data-lucide="youtube" class="w-4 h-4"></i> Ver Gameplay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 border-t border-white/5 bg-[#080808]">
+        <div class="container mx-auto px-6 max-w-4xl text-center reveal">
+            <div class="mb-8 flex justify-center">
+                <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
+                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                </div>
+            </div>
+            
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">Vamos construir algo juntos?</h2>
+            <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+                Estou sempre aberto a discutir novos projetos, ideias criativas ou oportunidades de fazer parte de suas visões.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
+                <a href="https://wa.me/5598982715727" target="_blank" class="flex items-center gap-3 text-lg font-medium text-white hover:text-green-400 transition-colors group">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    (98) 98271-5727
+                    <i data-lucide="arrow-right" class="w-5 h-5 transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="flex justify-center gap-8 border-t border-white/5 pt-12">
+                <a href="https://linkedin.com" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                </a>
+                <a href="https://github.com/riukyofc" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                    <i data-lucide="github" class="w-6 h-6"></i>
+                </a>
+            </div>
+            
+            <p class="text-gray-700 text-sm mt-12 font-medium">
+                © 2026 Riuky.dev. All rights reserved.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- LUMINA CORP PREVIEW MODAL (Hidden by default) -->
+    <!-- ============================================ -->
+    <div id="lumina-modal" class="fixed inset-0 z-[100] bg-white hidden overflow-y-auto lumina-theme">
+        
+        <!-- Botão Voltar para Portfolio -->
+        <button onclick="closeLuminaPreview()" class="fixed bottom-6 right-6 z-[110] bg-black text-white px-6 py-3 rounded-full font-bold shadow-2xl hover:scale-105 transition-transform flex items-center gap-2 border border-gray-800">
+            <i data-lucide="x" class="w-5 h-5"></i> Fechar Preview
+        </button>
+
+        <!-- Navbar Lumina -->
+        <nav id="lumina-nav" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center">
+                    <!-- Logo -->
+                    <div class="flex items-center cursor-pointer">
+                        <div class="w-10 h-10 bg-gradient-to-tr from-indigo-600 to-violet-600 rounded-xl flex items-center justify-center mr-3 shadow-lg shadow-indigo-500/20">
+                            <span class="text-white font-bold text-xl">L</span>
+                        </div>
+                        <span class="font-bold text-2xl tracking-tight text-gray-900 lg:text-white transition-colors lumina-logo-text">
+                            Lumina<span class="text-indigo-600 lg:text-indigo-400 lumina-logo-accent">Corp</span>
+                        </span>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-1 items-center bg-white/10 backdrop-blur-sm rounded-full p-1 px-4 border border-white/10">
+                        <button class="px-5 py-2 font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-full transition-all">Home</button>
+                        <button class="px-5 py-2 font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-full transition-all">Sobre</button>
+                        <button class="px-5 py-2 font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-full transition-all">Serviços</button>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="hidden md:block">
+                        <button class="px-6 py-2.5 rounded-full font-bold bg-white text-indigo-900 hover:bg-gray-100 transition-all shadow-lg hover:shadow-white/20">
+                            Fale Conosco
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section Lumina -->
+        <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-gray-900">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Corporate" class="w-full h-full object-cover object-center scale-105 opacity-50">
+                <div class="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/80 to-indigo-900/40"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="animate-fade-in-up space-y-8">
+                        <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-md text-indigo-200 font-medium text-sm border border-white/20">
+                            <span class="w-2 h-2 rounded-full bg-indigo-400 mr-2 animate-pulse"></span>
+                            Inovação Corporativa & Estratégia
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-7xl font-bold text-white leading-[1.1] tracking-tight">
+                            O futuro da sua empresa começa <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">hoje.</span>
+                        </h1>
+                        
+                        <p class="text-xl text-gray-300 max-w-lg leading-relaxed font-light">
+                            Consultoria de alta performance e soluções tecnológicas sob medida para escalar seu negócio com segurança.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-5 pt-4">
+                            <button class="px-8 py-4 rounded-xl bg-indigo-600 text-white font-bold text-lg hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-900/50 flex items-center justify-center group">
+                                Nossas Soluções <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Card -->
+                    <div class="hidden lg:block relative h-full flex justify-end">
+                        <div class="relative w-full max-w-md animate-float">
+                            <div class="relative bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-2xl overflow-hidden">
+                                <div class="flex justify-between items-start mb-8">
+                                    <div>
+                                        <p class="text-indigo-300 text-sm font-semibold uppercase tracking-wider mb-1">Crescimento Total</p>
+                                        <h3 class="text-4xl font-bold text-white">+127%</h3>
+                                    </div>
+                                    <div class="bg-green-500/20 px-3 py-1 rounded-full text-green-400 text-sm font-bold flex items-center border border-green-500/30">
+                                        <i data-lucide="bar-chart" class="mr-1 w-4 h-4"></i> Anual
+                                    </div>
+                                </div>
+                                <div class="h-40 flex items-end justify-between gap-2 mb-6">
+                                    <div class="w-full bg-indigo-500/50 rounded-t-sm h-[35%]"></div>
+                                    <div class="w-full bg-indigo-500/50 rounded-t-sm h-[45%]"></div>
+                                    <div class="w-full bg-indigo-500/50 rounded-t-sm h-[30%]"></div>
+                                    <div class="w-full bg-indigo-500/50 rounded-t-sm h-[60%]"></div>
+                                    <div class="w-full bg-indigo-500/50 rounded-t-sm h-[75%]"></div>
+                                    <div class="w-full bg-indigo-500/50 rounded-t-sm h-[50%]"></div>
+                                    <div class="w-full bg-indigo-500/50 rounded-t-sm h-[85%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section Lumina -->
+        <section class="py-24 bg-gray-50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 max-w-3xl mx-auto">
+                    <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">O que fazemos</span>
+                    <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-6">Soluções que geram valor real</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 hover:-translate-y-2 transition-transform">
+                        <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+                            <i data-lucide="bar-chart-2" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Consultoria Digital</h3>
+                        <p class="text-gray-600">Diagnóstico completo e roadmap estratégico para a transformação digital.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 hover:-translate-y-2 transition-transform">
+                        <div class="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 mb-6">
+                            <i data-lucide="globe" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Infraestrutura Cloud</h3>
+                        <p class="text-gray-600">Migração e gestão de servidores em nuvem com alta disponibilidade.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 hover:-translate-y-2 transition-transform">
+                        <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6">
+                            <i data-lucide="zap" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Desenvolvimento Ágil</h3>
+                        <p class="text-gray-600">Softwares sob medida desenvolvidos com as tecnologias mais modernas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section Lumina -->
+        <section class="py-24 bg-white">
+            <div class="max-w-3xl mx-auto px-4">
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-200">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Entre em Contato</h3>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input type="email" placeholder="Seu email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition-colors">Enviar Mensagem</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <!-- FIM DO MODAL LUMINA -->
+
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // --- Custom Cursor Logic ---
+        const cursorDot = document.querySelector('.custom-cursor-dot');
+        const cursorFollower = document.querySelector('.custom-cursor-follower');
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let followerX = 0;
+        let followerY = 0;
+        let velX = 0;
+        let velY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Immediate update for dot
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        // Animation Loop for Follower with Lerp & Squash
+        function animateCursor() {
+            // Lerp (Linear Interpolation) for smooth following
+            // Formula: current = current + (target - current) * friction
+            let nextX = followerX + (mouseX - followerX) * 0.15;
+            let nextY = followerY + (mouseY - followerY) * 0.15;
+            
+            // Calculate velocity for squash/stretch
+            velX = nextX - followerX;
+            velY = nextY - followerY;
+            const speed = Math.sqrt(velX*velX + velY*velY);
+            const scale = Math.min(speed * 0.005, 0.5); // Cap stretch
+            const angle = Math.atan2(velY, velX) * 180 / Math.PI;
+
+            followerX = nextX;
+            followerY = nextY;
+
+            cursorFollower.style.left = followerX + 'px';
+            cursorFollower.style.top = followerY + 'px';
+            
+            // Apply Stretch based on movement direction
+            cursorFollower.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${1 + scale}, ${1 - scale})`;
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover Interactions
+        const interactables = document.querySelectorAll('a, button, .glass-card');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-hover');
+            });
+        });
+
+
+        // --- LÓGICA DO MODAL LUMINA ---
+        const luminaModal = document.getElementById('lumina-modal');
+        const body = document.body;
+
+        function openLuminaPreview() {
+            luminaModal.classList.remove('hidden');
+            body.style.overflow = 'hidden'; // Impede scroll no portfolio
+            
+            // Re-renderizar icones dentro do modal caso necessário
+            lucide.createIcons(); 
+        }
+
+        function closeLuminaPreview() {
+            luminaModal.classList.add('hidden');
+            body.style.overflow = 'auto'; // Devolve scroll ao portfolio
+        }
+
+        // --- Lógica Scroll Nav Lumina (Simples) ---
+        const luminaNav = document.getElementById('lumina-nav');
+        luminaModal.addEventListener('scroll', () => {
+            if (luminaModal.scrollTop > 20) {
+                luminaNav.classList.add('glass-nav-lumina', 'py-3');
+                luminaNav.classList.remove('bg-transparent', 'py-6');
+                
+                // Mudar cores do texto para escuro quando nav fica branca
+                document.querySelectorAll('.lumina-logo-text').forEach(el => {
+                    el.classList.remove('lg:text-white');
+                    el.classList.add('text-gray-900');
+                });
+                document.querySelectorAll('.lumina-logo-accent').forEach(el => {
+                    el.classList.remove('lg:text-indigo-400');
+                    el.classList.add('text-indigo-600');
+                });
+            } else {
+                luminaNav.classList.remove('glass-nav-lumina', 'py-3');
+                luminaNav.classList.add('bg-transparent', 'py-6');
+
+                // Voltar cores originais
+                document.querySelectorAll('.lumina-logo-text').forEach(el => {
+                    el.classList.add('lg:text-white');
+                    el.classList.remove('text-gray-900');
+                });
+                 document.querySelectorAll('.lumina-logo-accent').forEach(el => {
+                    el.classList.add('lg:text-indigo-400');
+                    el.classList.remove('text-indigo-600');
+                });
+            }
+        });
+
+
+        // --- LÓGICA DO PORTFOLIO ORIGINAL ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu Logic Portfolio
+        const menu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => {
+                    menu.classList.remove('opacity-0');
+                }, 10);
+                body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('opacity-0');
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                }, 300);
+                body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
